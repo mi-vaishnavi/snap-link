@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SnapLink</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🔗</span> SnapLink
+        </div>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-card glass-container">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Register to start shortening URLs</p>
+            </div>
+
+            <!-- Error alert -->
+            <div th:if="${error}" class="alert alert-danger">
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/register}" th:object="${registerRequest}" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" th:field="*{username}" class="form-input" placeholder="Choose a username" required minlength="3">
+                    <div class="alert alert-danger" style="margin-top: 0.5rem; padding: 0.5rem;" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" th:field="*{password}" class="form-input" placeholder="Choose a secure password" required minlength="6">
+                    <div class="alert alert-danger" style="margin-top: 0.5rem; padding: 0.5rem;" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already registered? <a th:href="@{/login}">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SnapLink URL Shortener. All rights reserved.</p>
+    </footer>
+</body>
+</html>
